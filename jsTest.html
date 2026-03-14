@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+
+<script type="text/javascript">
+    function parse(mode) { 
+        const text = document.getElementById("txtarea").value;
+        const resultDiv = document.getElementById("result");
+
+        const words = text
+            .toLowerCase()
+            .replace(/[^a-z\s]/g, "")
+            .split(/\s+/)
+            .filter(w => w.length > 0);
+
+        let output = "";
+        if (mode === "0") {
+            const sorted = [...words].sort();
+            output = sorted.join(", ");
+        }else if (mode === "1") {
+            const freq = {};
+            for (const word of words) {
+                freq[word] = (freq[word] || 0) + 1;
+            }
+            const sorted = Object.entries(freq).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+            output = sorted.map(([word, count]) => `${word}: ${count}`).join("<br>");
+        }
+        resultDiv.innerHTML = output;            
+    }       
+
+</script>
+<body>
+    <textarea readonly id="txtarea">
+        To be, or to say we have, the proud man's contumely, the proud makes us rathere's that dream: ay, them? To be will, and the himself might his regard them? To die, the pangs and love, them? To die, the insolence to be wish'd. To die, the law's delay, the under a weary life, but the pale cast of great pith a bare bourn no more; and lose the law's delay, them?
+    </textarea>
+    <button id="alphBtn" onclick="parse('0')">Parse - Alphabetical</button>
+    <button id="freqBtn" onclick="parse('1')">Parse - Freqency</button>
+    <div id="result">
+
+    </div>
+</body>
+</html>
